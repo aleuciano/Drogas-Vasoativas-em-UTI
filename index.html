@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Flashcards: Drogas Vasoativas na UTI</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap');
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f0f4f8;
+        }
+
+        /* Flip Card Styles */
+        .card-container {
+            perspective: 1000px;
+        }
+
+        .card-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            transition: transform 0.6s;
+            transform-style: preserve-3d;
+            cursor: pointer;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            border-radius: 1rem;
+        }
+
+        .card-container.flipped .card-inner {
+            transform: rotateY(180deg);
+        }
+
+        .card-front, .card-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            -webkit-backface-visibility: hidden;
+            backface-visibility: hidden;
+            border-radius: 1rem;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        .card-front {
+            background: white;
+            justify-content: center;
+            align-items: center;
+            border: 2px solid #e2e8f0;
+        }
+
+        .card-back {
+            background: white;
+            transform: rotateY(180deg);
+            border: 2px solid #3b82f6;
+            overflow-y: auto; /* Allow scrolling for detailed content if needed */
+        }
+
+        /* Scrollbar styling for card back */
+        .card-back::-webkit-scrollbar {
+            width: 6px;
+        }
+        .card-back::-webkit-scrollbar-track {
+            background: #f1f1f1; 
+            border-radius: 0 1rem 1rem 0;
+        }
+        .card-back::-webkit-scrollbar-thumb {
+            background: #cbd5e1; 
+            border-radius: 10px;
+        }
+        .card-back::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8; 
+        }
+
+        .flip-icon {
+            position: absolute;
+            bottom: 1rem;
+            right: 1rem;
+            color: #94a3b8;
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-5px); }
+        }
+    </style>
+</head>
+<body class="text-slate-800 min-h-screen flex flex-col">
+
+    <!-- Header -->
+    <header class="bg-blue-600 text-white py-8 shadow-lg">
+        <div class="container mx-auto px-4 text-center">
+            <h1 class="text-3xl md:text-4xl font-bold mb-2"><i class="fas fa-heartbeat mr-3"></i>Drogas Vasoativas na UTI</h1>
+            <p class="text-blue-100 text-lg">Clique nos cartões para ver as Indicações, Cuidados e Efeitos Colaterais.</p>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="container mx-auto px-4 py-10 flex-grow">
+        
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 justify-items-center">
+
+            <!-- Card 1: Noradrenalina -->
+            <div class="card-container w-full max-w-sm h-[420px]" onclick="this.classList.toggle('flipped')">
+                <div class="card-inner">
+                    <!-- Front -->
+                    <div class="card-front p-6 group hover:border-blue-400 transition-colors">
+                        <div class="w-16 h-16 bg-red-100 rounded-full flex items-center justify-center mb-6 text-red-600 text-3xl">
+                            <i class="fas fa-bolt"></i>
+                        </div>
+                        <h2 class="text-2xl font-bold text-slate-800 mb-2">Noradrenalina</h2>
+                        <span class="px-3 py-1 bg-slate-100 text-slate-600 rounded-full text-sm font-semibold">Vasopressor</span>
+                        <p class="mt-4 text-center text-slate-500 text-sm">Vasoconstritor potente alfa-adrenérgico</p>
+                        <div class="flip-icon text-xs flex items-center gap-1">
+                            <span>Ver detalhes</span> <i class="fas fa-share text-blue-500"></i>
+                        </div>
+                    </div>
+
+                    <!-- Back -->
+                    <div class="card-back p-6 text-left bg-slate-50">
+                        <div class="mb-4">
+                            <h3 class="text-blue-600 font-bold text-sm uppercase tracking-wide mb-1 flex items-center"><i class="fas fa-bullseye mr-2"></i> Indicação Principal</h3>
+                            <p class="text-sm text-slate-700 leading-relaxed"><strong>Choque Séptico</strong> (1ª escolha) e hipotensão grave. Objetivo: Elevar a PAM.</p>
+                        </div>
+                        <div class="mb-4">
+                            <h3 class="text-emerald-600 font-bold text-sm uppercase tracking-wide mb-1 flex items-center"><i class="fas fa-user-nurse mr-2"></i> Cuidados de Enfermagem</h3>
+                            <ul class="text-sm text-slate-700 list-disc list-inside leading-snug space-y-1">
+                                <li>Via exclusiva (preferencialmente CVC).</li>
+                                <li>Uso obrigatório de Bomba de Infusão.</li>
+                                <li>Monitorar PA rigorosamente.</li>
+                            </ul>
+                        </div>
+                        <div>
+                            <h3 class="text-red-600 font-bold text-sm uppercase tracking-wide mb-1 flex items-center"><i class="fas fa-exclamation-triangle mr-2"></i> Efeitos Graves</h3>
+                            <ul class="text-sm text-slate-700 list-disc list-inside leading-snug space-y-1">
+                                <li>Necrose tecidual por extravasamento.</li>
+                                <li>Arritmias / Hipertensão severa.</li>
+                                <li>Isquemia de extremidades.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 2: Dobutamina -->
+            <div class="card-container w-full max-w-sm h-[420px]" onclick="this.classList.toggle('flipped')">
+                <div class="card-inner">
+                    <!-- Front -->
+                    <div class="card-front p-6 group hover:border-blue-400 transition-colors">
+                        <div class="w-16 h-16 bg-purple-100 rounded-full flex items-center justify-center mb-6 text-purple-600 text-3xl">
+                            <i class="fas fa-heart-pulse"></i>
+                        </div>
+                        <h2 class="text-2xl font-bold text-slate-800 mb-2">Dobutamina</h2>
+                        <span class="px-3 py-1 bg-slate-100 text-slate-600 rounded-full text-sm font-semibold">Inotrópico</span>
+                        <p class="mt-4 text-center text-slate-500 text-sm">Aumenta força de contração cardíaca</p>
+                        <div class="flip-icon text-xs flex items-center gap-1">
+                            <span>Ver detalhes</span> <i class="fas fa-share text-blue-500"></i>
+                        </div>
+                    </div>
+
+                    <!-- Back -->
+                    <div class="card-back p-6 text-left bg-slate-50">
+                        <div class="mb-4">
+                            <h3 class="text-blue-600 font-bold text-sm uppercase tracking-wide mb-1 flex items-center"><i class="fas fa-bullseye mr-2"></i> Indicação Principal</h3>
+                            <p class="text-sm text-slate-700 leading-relaxed"><strong>Choque Cardiogênico</strong> e IC descompensada (baixo débito).</p>
+                        </div>
+                        <div class="mb-4">
+                            <h3 class="text-emerald-600 font-bold text-sm uppercase tracking-wide mb-1 flex items-center"><i class="fas fa-user-nurse mr-2"></i> Cuidados de Enfermagem</h3>
+                            <ul class="text-sm text-slate-700 list-disc list-inside leading-snug space-y-1">
+                                <li>Incompatível com soluções alcalinas (Bicarbonato).</li>
+                                <li>Administrar em Bomba de Infusão.</li>
+                                <li>Avaliar sinais de perfusão.</li>
+                            </ul>
+                        </div>
+                        <div>
+                            <h3 class="text-red-600 font-bold text-sm uppercase tracking-wide mb-1 flex items-center"><i class="fas fa-exclamation-triangle mr-2"></i> Efeitos Graves</h3>
+                            <ul class="text-sm text-slate-700 list-disc list-inside leading-snug space-y-1">
+                                <li>Taquicardia excessiva.</li>
+                                <li>Arritmias ventriculares (extrassístoles).</li>
+                                <li>Hipotensão leve (vasodilatação).</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 3: Dopamina -->
+            <div class="card-container w-full max-w-sm h-[420px]" onclick="this.classList.toggle('flipped')">
+                <div class="card-inner">
+                    <!-- Front -->
+                    <div class="card-front p-6 group hover:border-blue-400 transition-colors">
+                        <div class="w-16 h-16 bg-orange-100 rounded-full flex items-center justify-center mb-6 text-orange-600 text-3xl">
+                            <i class="fas fa-tachometer-alt"></i>
+                        </div>
+                        <h2 class="text-2xl font-bold text-slate-800 mb-2">Dopamina</h2>
+                        <span class="px-3 py-1 bg-slate-100 text-slate-600 rounded-full text-sm font-semibold">Catecolamina</span>
+                        <p class="mt-4 text-center text-slate-500 text-sm">Efeito dose-dependente</p>
+                        <div class="flip-icon text-xs flex items-center gap-1">
+                            <span>Ver detalhes</span> <i class="fas fa-share text-blue-500"></i>
+                        </div>
+                    </div>
+
+                    <!-- Back -->
+                    <div class="card-back p-6 text-left bg-slate-50">
+                        <div class="mb-4">
+                            <h3 class="text-blue-600 font-bold text-sm uppercase tracking-wide mb-1 flex items-center"><i class="fas fa-bullseye mr-2"></i> Indicação Principal</h3>
+                            <p class="text-sm text-slate-700 leading-relaxed">Choque com bradicardia ou baixo débito. <em>(Nota: dose "renal" não recomendada atualmente).</em></p>
+                        </div>
+                        <div class="mb-4">
+                            <h3 class="text-emerald-600 font-bold text-sm uppercase tracking-wide mb-1 flex items-center"><i class="fas fa-user-nurse mr-2"></i> Cuidados de Enfermagem</h3>
+                            <ul class="text-sm text-slate-700 list-disc list-inside leading-snug space-y-1">
+                                <li>Preferencialmente CVC (alto risco de necrose).</li>
+                                <li>Cálculo rigoroso de dose (mcg/kg/min).</li>
+                                <li>Desmame gradual.</li>
+                            </ul>
+                        </div>
+                        <div>
+                            <h3 class="text-red-600 font-bold text-sm uppercase tracking-wide mb-1 flex items-center"><i class="fas fa-exclamation-triangle mr-2"></i> Efeitos Graves</h3>
+                            <ul class="text-sm text-slate-700 list-disc list-inside leading-snug space-y-1">
+                                <li>Taquiarritmias importantes.</li>
+                                <li>Necrose tecidual extensa se extravasar.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 4: Nitroglicerina (Tridil) -->
+            <div class="card-container w-full max-w-sm h-[420px]" onclick="this.classList.toggle('flipped')">
+                <div class="card-inner">
+                    <!-- Front -->
+                    <div class="card-front p-6 group hover:border-blue-400 transition-colors">
+                        <div class="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center mb-6 text-blue-500 text-3xl">
+                            <i class="fas fa-expand-alt"></i>
+                        </div>
+                        <h2 class="text-2xl font-bold text-slate-800 mb-2">Nitroglicerina</h2>
+                        <span class="px-3 py-1 bg-slate-100 text-slate-600 rounded-full text-sm font-semibold">Vasodilatador</span>
+                        <p class="mt-4 text-center text-slate-500 text-sm">Predominância venosa e coronariana</p>
+                        <div class="flip-icon text-xs flex items-center gap-1">
+                            <span>Ver detalhes</span> <i class="fas fa-share text-blue-500"></i>
+                        </div>
+                    </div>
+
+                    <!-- Back -->
+                    <div class="card-back p-6 text-left bg-slate-50">
+                        <div class="mb-4">
+                            <h3 class="text-blue-600 font-bold text-sm uppercase tracking-wide mb-1 flex items-center"><i class="fas fa-bullseye mr-2"></i> Indicação Principal</h3>
+                            <p class="text-sm text-slate-700 leading-relaxed">Síndromes Coronarianas (IAM), Edema Agudo de Pulmão, Controle de HAS leve.</p>
+                        </div>
+                        <div class="mb-4">
+                            <h3 class="text-emerald-600 font-bold text-sm uppercase tracking-wide mb-1 flex items-center"><i class="fas fa-user-nurse mr-2"></i> Cuidados de Enfermagem</h3>
+                            <ul class="text-sm text-slate-700 list-disc list-inside leading-snug space-y-1">
+                                <li>Usar frasco de vidro ou equipo de polietileno (PVC absorve a droga).</li>
+                                <li>Atenção à PA para evitar hipotensão.</li>
+                            </ul>
+                        </div>
+                        <div>
+                            <h3 class="text-red-600 font-bold text-sm uppercase tracking-wide mb-1 flex items-center"><i class="fas fa-exclamation-triangle mr-2"></i> Efeitos Graves</h3>
+                            <ul class="text-sm text-slate-700 list-disc list-inside leading-snug space-y-1">
+                                <li>Cefaleia intensa (muito comum).</li>
+                                <li>Hipotensão postural.</li>
+                                <li>Taquicardia reflexa.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 5: Nitroprussiato (Nipride) -->
+            <div class="card-container w-full max-w-sm h-[420px]" onclick="this.classList.toggle('flipped')">
+                <div class="card-inner">
+                    <!-- Front -->
+                    <div class="card-front p-6 group hover:border-blue-400 transition-colors">
+                        <div class="w-16 h-16 bg-yellow-100 rounded-full flex items-center justify-center mb-6 text-yellow-600 text-3xl">
+                            <i class="fas fa-sun"></i>
+                        </div>
+                        <h2 class="text-2xl font-bold text-slate-800 mb-2">Nitroprussiato</h2>
+                        <span class="px-3 py-1 bg-slate-100 text-slate-600 rounded-full text-sm font-semibold">Vasodilatador Potente</span>
+                        <p class="mt-4 text-center text-slate-500 text-sm">Ação mista (arterial e venosa)</p>
+                        <div class="flip-icon text-xs flex items-center gap-1">
+                            <span>Ver detalhes</span> <i class="fas fa-share text-blue-500"></i>
+                        </div>
+                    </div>
+
+                    <!-- Back -->
+                    <div class="card-back p-6 text-left bg-slate-50">
+                        <div class="mb-4">
+                            <h3 class="text-blue-600 font-bold text-sm uppercase tracking-wide mb-1 flex items-center"><i class="fas fa-bullseye mr-2"></i> Indicação Principal</h3>
+                            <p class="text-sm text-slate-700 leading-relaxed">Emergências Hipertensivas, Dissecção Aórtica, Pós-op cardíaco.</p>
+                        </div>
+                        <div class="mb-4">
+                            <h3 class="text-emerald-600 font-bold text-sm uppercase tracking-wide mb-1 flex items-center"><i class="fas fa-user-nurse mr-2"></i> Cuidados de Enfermagem</h3>
+                            <ul class="text-sm text-slate-700 list-disc list-inside leading-snug space-y-1">
+                                <li><strong>Fotossensível:</strong> Proteger da luz com capa âmbar/preta.</li>
+                                <li>Troca obrigatória a cada 24h.</li>
+                                <li>Monitorização de PA invasiva preferível.</li>
+                            </ul>
+                        </div>
+                        <div>
+                            <h3 class="text-red-600 font-bold text-sm uppercase tracking-wide mb-1 flex items-center"><i class="fas fa-exclamation-triangle mr-2"></i> Efeitos Graves</h3>
+                            <ul class="text-sm text-slate-700 list-disc list-inside leading-snug space-y-1">
+                                <li>Hipotensão severa súbita.</li>
+                                <li>Intoxicação por Cianeto/Tiocianato (>24h uso).</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+    </main>
+
+    <footer class="bg-slate-800 text-slate-400 py-6 text-center text-sm">
+        <p>Material de estudo baseado em rotinas de Terapia Intensiva.</p>
+        <p class="mt-2 text-xs opacity-60">Sempre consulte os protocolos institucionais e prescrições médicas.</p>
+    </footer>
+
+    <script>
+        // Optional: Close other cards when one is opened (Accordion style behavior)
+        /*
+        const cards = document.querySelectorAll('.card-container');
+        cards.forEach(card => {
+            card.addEventListener('click', () => {
+                cards.forEach(c => {
+                    if (c !== card) c.classList.remove('flipped');
+                });
+            });
+        });
+        */
+    </script>
+</body>
+</html>
